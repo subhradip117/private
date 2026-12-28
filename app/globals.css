@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  overflow-x: hidden;
+  background-image: radial-gradient(#49372f12 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+@layer components {
+  .section { @apply mx-auto max-w-5xl scroll-mt-16 px-5 py-20 text-center; }
+  .title { @apply mb-10 font-serif text-4xl font-bold sm:text-5xl; }
+  .paper { @apply relative bg-[#fffdf8] shadow-[2px_6px_18px_#49372f30]; }
+  .btn { @apply rounded-full bg-brown px-6 py-3 text-ivory transition hover:-translate-y-0.5 hover:bg-[#6b4f43]; }
+}
+.tape::before {
+  content: ""; position: absolute; top: -12px; left: 50%; z-index: 2;
+  width: 90px; height: 24px; background: #e8b9b7bb; transform: translateX(-50%) rotate(-3deg);
+}
+.torn { clip-path: polygon(0 1%,8% 0,19% .8%,33% 0,47% .7%,62% 0,78% .9%,90% 0,100% .6%,100% 99%,88% 100%,74% 99.2%,59% 100%,43% 99.1%,28% 100%,13% 99.3%,0 100%); }
+:focus-visible { outline: 3px solid #c98282; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
